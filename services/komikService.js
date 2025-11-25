@@ -1,13 +1,13 @@
 async function createKomik(database, komikData) {
-    const { title, description, author, imageType, imageName, imageData } = komikData;
+    const { judul, deskripsi,penulis, author, imageType, imageName, imageData } = komikData;
 
-    if (!title || !description || !author) {
-        throw new Error('Title, description, dan author wajib diisi');
+    if (!judul || !deskripsi || !penulis || !author) {
+        throw new Error('judul, deskripsi, dan author wajib diisi');
     }
 
     const newKomik = await database.Komik.create({
-        title,
-        description,
+        judul,
+        deskripsi,
         author,
         imageType: imageType || null,
         imageName: imageName || null,
