@@ -8,6 +8,7 @@ async function createKomik(database, komikData) {
     const newKomik = await database.Komik.create({
         judul,
         deskripsi,
+        penulis,
         author,
         imageType: imageType || null,
         imageName: imageName || null,
